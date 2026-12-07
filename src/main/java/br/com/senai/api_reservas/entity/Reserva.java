@@ -2,6 +2,8 @@ package br.com.senai.api_reservas.entity;
 
 import java.time.LocalDateTime;
 
+
+import br.com.senai.api_reservas.enums.StatusReserva;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -15,14 +17,14 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "reservas")
-public class Reservas {
+public class Reserva {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String responsavel;
     private String emailResponsavel;
-    private Integer quantidadeParticipantes;
+    private Integer quantidadeParticipante;
     private LocalDateTime dataHoraInicio;
     private LocalDateTime dataHoraFim;
     private String finalidade;
@@ -59,11 +61,11 @@ public class Reservas {
     }
 
     public Integer getQuantidadeParticipantes() {
-        return quantidadeParticipantes;
+        return quantidadeParticipante;
     }
 
-    public void setQuantidadeParticipantes(Integer quantidadeParticipantes) {
-        this.quantidadeParticipantes = quantidadeParticipantes;
+    public void setQuantidadeParticipantes(Integer quantidadeParticipante) {
+        this.quantidadeParticipante = quantidadeParticipante;
     }
 
     public LocalDateTime getDataHoraInicio() {
@@ -96,5 +98,14 @@ public class Reservas {
 
     public void setSala(Sala sala) {
         this.sala = sala;
+    }
+
+
+    public StatusReserva getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusReserva status) {
+        this.status = status;
     }
 }
